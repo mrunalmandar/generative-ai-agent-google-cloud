@@ -8,81 +8,205 @@
 
 ## Project Overview
 
-This project explores the development of a Generative AI agent using Python, Google Gemini, LangChain and Google Cloud services.
+A Generative AI-powered intelligent assistant developed using Python, Google Gemini, LangChain and Flask.
 
-The objective is to build an intelligent application capable of understanding natural language queries, using external tools and generating meaningful responses.
+The application processes natural language queries, generates AI-powered responses and executes custom tools through function calling.
 
-## Objectives
+The application has been successfully implemented and tested locally, with Google Cloud Run deployment planned as the next stage.
 
-- Develop a Generative AI-powered application.
-- Integrate Google Gemini with LangChain.
-- Explore AI agents and function calling.
-- Build a Flask-based web application.
-- Explore cloud deployment using Google Cloud Run.
-- Understand practical AI application development.
+## Application Demo
+
+![Generative AI Agent Demo](application-demo.png)
+
+## Key Features
+
+- Natural language query processing
+- Google Gemini 3.5 Flash-Lite integration
+- LangChain-based AI agent orchestration
+- Custom function calling
+- Percentage calculation tool
+- Interactive dark-mode web interface
+- Markdown-formatted AI responses
+- Predefined example prompts
+- Copy response functionality
+- Clear input functionality
+- Environment-based API key configuration
+- Docker configuration for cloud deployment
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | Python | Application development |
-| Google Gemini | Generative AI model |
+| Gemini 3.5 Flash-Lite | Generative AI model |
+| Google Gemini API | AI model integration |
 | LangChain | AI agent orchestration |
-| Vertex AI | Cloud-based AI integration |
 | Flask | Web application backend |
-| Google Cloud Run | Application deployment |
+| HTML, CSS, JavaScript | User interface |
+| Markdown | Response formatting |
+| Bleach | HTML sanitization |
+| Python-dotenv | Environment configuration |
+| Docker | Containerization configuration |
+| Google Cloud Run | Planned cloud deployment |
+| Vertex AI | Future cloud integration |
 | GitHub | Version control and documentation |
 
-## Proposed System Architecture
+## System Architecture
 
-User Input
-    |
-Flask Application
-    |
-LangChain AI Agent
-    |
-Google Gemini / Vertex AI
-    |
-Tool Calling and Response Generation
-    |
-Final Response
+```mermaid
+flowchart TD
+    A[User Input] --> B[Flask Web Application]
+    B --> C[LangChain AI Agent]
+    C --> D[Google Gemini API]
+    D --> E{Tool Required?}
+    E -->|Yes| F[Custom Python Tool]
+    F --> C
+    E -->|No| G[AI Response]
+    G --> H[Markdown Formatting]
+    H --> I[Web Interface]
+```
 
-## Planned Features
+## Function Calling
 
-- Natural language query processing
-- AI-powered response generation
-- External tool integration
-- Function calling
-- Interactive web interface
-- Cloud deployment
+The AI agent integrates a custom Python percentage calculation tool.
+
+Example input:
+
+Calculate the percentage of 450 out of 600.
+
+Output:
+
+450 out of 600 is 75%.
+
+Tool execution was verified through the LangChain agent message logs.
+
+## Project Structure
+
+```text
+generative-ai-agent-google-cloud/
+├── agent.py
+├── app.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── Dockerfile
+├── application-demo.png
+└── README.md
+```
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/mrunalmandar/generative-ai-agent-google-cloud.git
+cd generative-ai-agent-google-cloud
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 3. Activate the virtual environment
+
+Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Linux or macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+### 4. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Configure environment variables
+
+Create a `.env` file using `.env.example` as a reference.
+
+```env
+GOOGLE_API_KEY=your_api_key_here
+GEMINI_MODEL=gemini-3.5-flash-lite
+PORT=8080
+```
+
+Replace the placeholder with your own Google Gemini API key in your local `.env` file.
+
+### 6. Run the application
+
+```bash
+python app.py
+```
+
+Open the following address in your browser:
+
+http://127.0.0.1:8080
+
+## Example Prompts
+
+- Explain Artificial Intelligence in simple words.
+- What is 6G communication?
+- Calculate the percentage of 450 out of 600.
+- Explain how a GaN HEMT works.
 
 ## Project Status
 
-Work in progress.
+Local development and testing completed. Cloud deployment pending.
 
 - [x] Repository initialization
-- [ ] Environment configuration
-- [ ] AI agent implementation
-- [ ] Flask application development
-- [ ] Application testing
-- [ ] Google Cloud deployment
-- [ ] Results and documentation
+- [x] Python environment configuration
+- [x] Google Gemini API integration
+- [x] LangChain AI agent implementation
+- [x] Custom function calling
+- [x] Flask application development
+- [x] Dark-mode user interface
+- [x] Local application testing
+- [x] Function calling verification
+- [x] Application demo and documentation
+- [ ] Docker container testing
+- [ ] Google Cloud Run deployment
+- [ ] Vertex AI integration
 
 ## Learning Outcomes
 
-This project aims to strengthen practical knowledge of:
-
 - Generative AI and Large Language Models
-- AI agents and function calling
+- AI agent development and orchestration
+- Function calling and tool integration
 - Python application development
+- Flask web development
 - Prompt engineering
-- Cloud computing
 - API integration
+- Environment variable management
+- Debugging and application testing
 - Git and GitHub
+- Introduction to containerization
+
+## Future Enhancements
+
+- Deploy the application using Google Cloud Run.
+- Explore Vertex AI integration.
+- Implement conversation memory.
+- Integrate additional custom tools.
+- Explore Retrieval-Augmented Generation (RAG).
+- Add authentication and rate limiting.
+- Improve response streaming and user experience.
 
 ## Security
 
-API keys, cloud credentials and other sensitive information will not be included in this public repository.
+API keys and sensitive credentials must be stored locally in the `.env` file.
+
+The `.env` file must not be uploaded to GitHub.
+
+The `.env.example` file contains placeholder values only.
 
 ## Author
 
