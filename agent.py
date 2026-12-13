@@ -1,3 +1,4 @@
+
 import os
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -17,8 +18,7 @@ def calculate_percentage(value: float, total: float) -> float:
 
 def create_ai_agent():
     model = ChatGoogleGenerativeAI(
-        model=os.environ["GEMINI_MODEL"],
-        temperature=0.3
+        model=os.environ["GEMINI_MODEL"]
     )
 
     return create_agent(
@@ -37,7 +37,17 @@ def generate_response(user_input):
         ]
     })
 
-    return result["messages"][-1].content
+    content = result["messages"][-1].content
+
+    if isinstance(content, list):
+        return "\n".join(
+            block.get("text", "")
+            for block in content
+            if isinstance(block, dict)
+            and block.get("type") == "text"
+        )
+
+    return content
 
 
 if __name__ == "__main__":
